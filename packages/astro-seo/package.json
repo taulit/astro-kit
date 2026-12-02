@@ -1,0 +1,41 @@
+{
+  "name": "@taulit/astro-seo",
+  "version": "0.1.0",
+  "description": "SEO for static Astro sites: head tags, structured data, sitemaps with hreflang, robots.txt, .well-known app links",
+  "keywords": [
+    "astro-component",
+    "seo"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/taulit/astro-kit.git",
+    "directory": "packages/astro-seo"
+  },
+  "files": [
+    "dist",
+    "src/*.astro"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./Seo.astro": "./src/Seo.astro",
+    "./JsonLd.astro": "./src/JsonLd.astro",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "astro": "catalog:"
+  },
+  "peerDependencies": {
+    "astro": ">=5.0.0"
+  }
+}

@@ -1,0 +1,100 @@
+---
+/**
+ * Head tags for search engines and link previews (Google, Bing, Copilot, social networks). Generic: every value
+ * comes in as a prop. `alternates`: every language version of this page, absolute URLs, plus `x-default`. Everything
+ * is plain HTML: nothing here needs JavaScript.
+ */
+type OgImage = { url: string; width?: number; height?: number; alt?: string; type?: string }
+
+type Props = {
+  title: string
+  description: string
+  /** Absolute URL; omit on pages that are not part of the site's structure (they get `noindex`). */
+  canonical?: string
+  /** A real page that is too thin to index yet: `noindex,follow`, canonical and hreflang stay. */
+  noindex?: boolean
+  /** A staging or preview build: every page says `noindex,nofollow`. */
+  blockIndexing?: boolean
+  siteName: string
+  /** Open Graph locale, e.g. "de_DE"; `ogAlternateLocales`: the page's other languages. */
+  ogLocale: string
+  ogAlternateLocales?: string[]
+  alternates: { hreflang: string; href: string }[]
+  type?: 'website' | 'article'
+  /** Absolute URL of the preview image (1200 × 630 is best) with its size and description. */
+  image?: OgImage
+  /** A vertical 1000 × 1500 image (2:3), offered to Pinterest as a second og:image. */
+  pinImage?: OgImage
+  /** ISO date of the last content change (articles). */
+  modified?: string
+  /** Site verification codes of the search consoles (Google Search Console, Bing Webmaster Tools). */
+  verification?: { google?: string; bing?: string }
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex = false,
+  blockIndexing = false,
+  siteName,
+  ogLocale,
+  ogAlternateLocales = [],
+  alternates,
+  type = 'website',
+  image,
+  pinImage,
+  modified,
+  verification = {},
+} = Astro.props
+const robots = blockIndexing
+  ? 'noindex,nofollow'
+  : !canonical
+    ? 'noindex'
+    : noindex
+      ? 'noindex,follow'
+      : undefined
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{robots && <meta name="robots" content={robots} />}
+{canonical && <link rel="canonical" href={canonical} />}
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+{verification.google && <meta name="google-site-verification" content={verification.google} />}
+{verification.bing && <meta name="msvalidate.01" content={verification.bing} />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta property="og:locale" content={ogLocale} />
+{ogAlternateLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
+{
+  image && (
+    <>
+      <meta property="og:image" content={image.url} />
+      {image.type && <meta property="og:image:type" content={image.type} />}
+      {image.width && <meta property="og:image:width" content={String(image.width)} />}
+      {image.height && <meta property="og:image:height" content={String(image.height)} />}
+      {image.alt && <meta property="og:image:alt" content={image.alt} />}
+    </>
+  )
+}
+{
+  pinImage && (
+    <>
+      <meta property="og:image" content={pinImage.url} />
+      {pinImage.type && <meta property="og:image:type" content={pinImage.type} />}
+      {pinImage.width && <meta property="og:image:width" content={String(pinImage.width)} />}
+      {pinImage.height && <meta property="og:image:height" content={String(pinImage.height)} />}
+      {pinImage.alt && <meta property="og:image:alt" content={pinImage.alt} />}
+    </>
+  )
+}
+{type === 'article' && modified && <meta property="article:modified_time" content={modified} />}
+<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{image && <meta name="twitter:image" content={image.url} />}
+{image?.alt && <meta name="twitter:image:alt" content={image.alt} />}

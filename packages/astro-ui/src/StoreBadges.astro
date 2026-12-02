@@ -1,0 +1,34 @@
+---
+/**
+ * Links to the app in the stores. Text badges in the site's style; swap in the official badge artwork
+ * (Apple and Google marketing guidelines) when the app goes live. A badge without `href` is a placeholder
+ * ("Soon on the App Store"): plain text, not a link.
+ */
+type Props = {
+  badges: { href?: string; label: string; storeName: string }[]
+  class?: string
+}
+
+const { badges, class: className } = Astro.props
+const base = 'rounded-ui inline-flex min-h-12 min-w-44 flex-col justify-center px-5 py-2 leading-tight'
+---
+
+<ul class:list={['flex flex-wrap gap-3', className]}>
+  {
+    badges.map((b) => (
+      <li>
+        {b.href ? (
+          <a href={b.href} class:list={[base, 'bg-fg text-bg no-underline']}>
+            <span class="text-xs">{b.label}</span>
+            <span class="text-lg font-semibold">{b.storeName}</span>
+          </a>
+        ) : (
+          <span class:list={[base, 'border-line text-fg border border-dashed']}>
+            <span class="text-muted text-xs">{b.label}</span>
+            <span class="text-lg font-semibold">{b.storeName}</span>
+          </span>
+        )}
+      </li>
+    ))
+  }
+</ul>

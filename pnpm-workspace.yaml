@@ -1,0 +1,18 @@
+packages:
+  - packages/*
+
+# One version per dependency for the whole repo. Packages reference these with "catalog:".
+catalog:
+  '@changesets/cli': ^2.31.0
+  '@types/node': ^24.13.3
+  astro: ^7.4.5
+  oxfmt: ^0.76.0
+  oxlint: ^1.91.0
+  oxlint-tsgolint: ^7.0.2005
+  tsdown: ^0.23.5
+  typescript: ^7.0.2
+  vitest: ^5.1.0
+
+allowBuilds:
+  esbuild: true
+  sharp: false

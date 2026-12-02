@@ -1,0 +1,9 @@
+---
+/** Structured data as one <script type="application/ld+json">; build `data` with the helpers of @taulit/astro-seo. */
+type Props = { data: Record<string, unknown> | Record<string, unknown>[] }
+
+// `<` escaped, so no value can close the script tag (same as serializeJsonLd())
+const json = JSON.stringify(Astro.props.data).replaceAll('<', '\\u003c')
+---
+
+<script type="application/ld+json" set:html={json} />

@@ -1,0 +1,11 @@
+---
+/**
+ * Safari's Smart App Banner: offers the app on iOS, or opens it with `appArgument` (the current URL) when installed.
+ * Renders nothing without an App Store id. Goes into <head>.
+ */
+type Props = { appStoreId: string | null; appArgument: string }
+
+const { appStoreId, appArgument } = Astro.props
+---
+
+{appStoreId && <meta name="apple-itunes-app" content={`app-id=${appStoreId}, app-argument=${appArgument}`} />}

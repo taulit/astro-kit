@@ -1,0 +1,34 @@
+---
+/** Links to this page in the other languages; the current one is marked, not linked. */
+type Props = {
+  label: string
+  links: { locale: string; name: string; href: string; current: boolean }[]
+}
+
+const { label, links } = Astro.props
+---
+
+<nav aria-label={label}>
+  <ul class="flex gap-1">
+    {
+      links.map((l) => (
+        <li>
+          {l.current ? (
+            <span aria-current="true" lang={l.locale} class="text-muted inline-block px-2 py-2.5">
+              {l.name}
+            </span>
+          ) : (
+            <a
+              href={l.href}
+              hreflang={l.locale}
+              lang={l.locale}
+              class="inline-block px-2 py-2.5"
+            >
+              {l.name}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</nav>
